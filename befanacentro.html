@@ -27,17 +27,18 @@
     width: 290px;
     height: 486px;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 12px;
     box-shadow: 0 0 15px rgba(255,255,255,0.3);
     z-index: 1;
   }
 
+  /* Avvicinati di più al centro */
   .left-video {
-    left: -40px;
+    left: 40px;          /* prima era -40px */
   }
 
   .right-video {
-    right: -40px;
+    right: 40px;         /* prima era -40px */
   }
 
   /* BOX CENTRALE 640x420 */
@@ -48,11 +49,44 @@
     transform: translate(-50%, -50%);
     width: 640px;
     height: 420px;
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
     z-index: 5;
     background: #000;
-    box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+    box-shadow: 0 0 30px rgba(255, 0, 80, 0.5);
+  }
+
+  /* Bordo colorato animato */
+  .center-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 4px;
+    border-radius: 14px;
+    background: conic-gradient(
+      from 0deg,
+      #ff0000,
+      #ff7a00,
+      #ffee00,
+      #00ff6a,
+      #00e5ff,
+      #0066ff,
+      #cc00ff,
+      #ff0000
+    );
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 10;
+    animation: rotateBorder 4s linear infinite;
+  }
+
+  @keyframes rotateBorder {
+    from { filter: hue-rotate(0deg); }
+    to   { filter: hue-rotate(360deg); }
   }
 
   .center-box video {
