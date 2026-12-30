@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -27,10 +29,14 @@
     overflow: hidden;
     border-radius: 20px;
     background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
   .side {
     width: 270px;
     height: 484px;
+    flex-shrink: 0;
   }
   .center {
     width: 640px;
@@ -39,11 +45,29 @@
     filter: drop-shadow(0 0 25px rgba(255, 0, 0, .4));
   }
   video {
-     video {
-    width: 150%;
-    height: 150%;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    object-position: center center;
+    display: block;
     z-index: 1;
+  }
+  /* Box centrale: stessa area 640x420, video intero centrato */
+  .center video {
+    position: absolute;
+    top: 69%;
+    left: 102%;
+    width: 780px;
+    height: 460px;
+    transform: translate(-80%, -70%);
+    object-fit: contain;
+    object-position: center center;
+  }
+  .side video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
   }
   .welcome-gif {
     position: absolute;
@@ -85,7 +109,6 @@
     <video autoplay loop muted playsinline>
       <source src="https://djbas18.github.io/djbas/2027.mp4" type="video/mp4">
     </video>
-    <!-- Metti qui una GIF oppure lascia vuoto se non ti serve -->
   </div>
 
   <!-- DESTRA -->
@@ -98,4 +121,3 @@
 </div>
 </body>
 </html>
-
